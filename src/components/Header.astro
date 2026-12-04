@@ -1,0 +1,50 @@
+---
+import Logo from "./Logo.astro";
+import { clinic } from "../data/clinic";
+
+const nav = [
+  { href: "#implantation", label: "Імплантація" },
+  { href: "#services", label: "Послуги та ціни" },
+  { href: "#first-visit", label: "Перший візит" },
+  { href: "#team", label: "Лікарі" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-header data-rec="R-014">
+  <div class="container site-header__bar">
+    <a class="brand" href="#top" aria-label="SHEL DENTAL CENTRE, на початок сторінки"><Logo class="brand__logo" /></a>
+    <nav class="nav" aria-label="Основна навігація" data-rec="R-015">
+      <ul class="nav__list">
+        {nav.map((n) => <li><a class="nav__link" href={n.href} data-nav>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions" data-rec="R-001">
+      <a class="header-phone" href={clinic.phoneHref}>{clinic.phoneDisplay}</a>
+      <a class="btn btn--primary header-book" href={clinic.phoneHref}>Записатися</a>
+      <a class="icon-btn header-call" href={clinic.phoneHref} aria-label="Подзвонити">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.4a11 11 0 0 0 7.1 7.1l1.4-2.1 4.3 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>Меню</button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Меню" hidden data-menu>
+  <div class="container mobile-menu__top">
+    <a class="brand" href="#top" aria-label="SHEL DENTAL CENTRE, на початок сторінки" data-menu-link><Logo class="brand__logo" /></a>
+    <button class="menu-btn" type="button" data-menu-close>Закрити</button>
+  </div>
+  <div class="container mobile-menu__body">
+    <ul class="mobile-menu__list">
+      {nav.map((n) => <li><a class="mobile-menu__link" href={n.href} data-menu-link>{n.label}</a></li>)}
+    </ul>
+    <div class="mobile-menu__actions" data-rec="R-009">
+      <a class="btn btn--primary btn--block" href={clinic.phoneHref}>Подзвонити</a>
+      <a class="btn btn--outline btn--block" href={clinic.telegram} rel="noopener">Написати в Telegram</a>
+    </div>
+    <p class="mobile-menu__meta">
+      <a href={clinic.map} rel="noopener">{clinic.street}, {clinic.city}</a><br />
+      <span class="nowrap">{clinic.hours[0].days} {clinic.hours[0].time}</span>, <span class="nowrap">{clinic.hours[1].days} {clinic.hours[1].time}</span>
+    </p>
+  </div>
+</div>

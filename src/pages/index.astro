@@ -1,0 +1,301 @@
+---
+// Homepage, concept «Крупний план» (design/concept.md). Facts only from veon/client.json via src/data/clinic.ts.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Photo from "../components/Photo.astro";
+import "../styles/site.css";
+import geologicaCyr from "../assets/fonts/geologica-300-cyrillic.woff2?url";
+import FutureLink from "../components/FutureLink.astro";
+import Logo from "../components/Logo.astro";
+import { clinic, directions, doctors } from "../data/clinic";
+
+// SEO-R001: title ≤ 60, description ≤ 160 (service + city + clinic).
+const title = "Імплантація зубів в Івано-Франківську — SHEL DENTAL CENTRE";
+const description =
+  "Стоматологія SHEL DENTAL CENTRE, вул. Івасюка, 7/177: імплантація Osstem, MegaGen, Straumann, лікування під мікроскопом. Консультація — 400 грн.";
+
+// SEO-R002: Schema.org Dentist, no url to the current domain, no ratings.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: clinic.name,
+  telephone: "+380676788855",
+  email: clinic.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Івасюка, 7/177",
+    addressLocality: "Івано-Франківськ",
+    addressCountry: "UA",
+  },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "18:00" },
+  ],
+  sameAs: [clinic.instagram, clinic.facebook, clinic.youtube],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href={geologicaCyr} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <Header slot="header" />
+
+  <Section id="hero" rec="R-001,R-012,SEO-R001" class="hero">
+    <div class="grid hero__grid">
+      <h1 class="hero__title">Імплантація і лікування під мікроскопом<br class="br-wide" /> в <span class="nowrap">Івано-Франківську</span></h1>
+      <div class="hero__body">
+        <p class="hero__lead">Стоматологія SHEL DENTAL CENTRE на Івасюка, 7/177 — від консультації до імплантата.</p>
+        <div class="hero__actions" data-hero-cta data-rec="R-009">
+          <a class="btn btn--primary hero__cta" href={clinic.phoneHref}>Записатися на консультацію</a>
+          <a class="hero__phone" href={clinic.phoneHref}>{clinic.phoneDisplay}</a>
+          <a class="btn-text hero__tg" href={clinic.telegram} rel="noopener">Написати в Telegram</a>
+        </div>
+        <dl class="facts">
+          <div class="facts__cell"><dt>Консультація</dt><dd>400 грн</dd></div>
+          <div class="facts__cell"><dt>Адреса</dt><dd><a class="nowrap" href={clinic.map} rel="noopener">{clinic.street}</a></dd></div>
+          <div class="facts__cell"><dt>Графік</dt><dd><span class="nowrap">Пн–Пт 09–18,</span> <span class="nowrap">Сб 10–18</span></dd></div>
+          <div class="facts__cell"><dt>Парковка</dt><dd>Доступна для авто</dd></div>
+        </dl>
+      </div>
+      <figure class="hero__figure">
+        <Photo
+          class="hero__photo"
+          name="hero"
+          widths={[480, 768, 1075]}
+          width={1075}
+          height={900}
+          sizes="(min-width: 60rem) 50vw, 100vw"
+          alt="Лікар працює за операційним мікроскопом, поруч асистентка"
+          eager
+        />
+        <figcaption class="caption">Лікування під операційним мікроскопом. Кабінет клініки на Івасюка.</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <Section id="implantation" rec="R-003" class="implant on-field">
+    <div class="grid implant__grid">
+      <div class="implant__main">
+        <div class="head">
+          <h2>Імпланти Osstem, MegaGen і Straumann</h2>
+          <p class="lead">Основний напрямок нашої клініки — хірургія та імплантація.</p>
+        </div>
+        <dl class="ledger">
+          <div class="ledger__lead">
+            <div class="ledger__item" data-reveal style="--i:0"><dt>Osstem і MegaGen, Корея</dt><dd class="tnum"><span class="ledger__from">від</span> 300 EU</dd></div>
+            <div class="ledger__item" data-reveal style="--i:1"><dt>Straumann, Швейцарія</dt><dd class="tnum"><span class="ledger__from">від</span> 500 EU</dd></div>
+          </div>
+        </dl>
+        <dl class="ledger__rows">
+          <div class="ledger__row" data-reveal style="--i:2"><dt>Закритий синус-ліфт</dt><dd>від 200 EU</dd></div>
+          <div class="ledger__row" data-reveal style="--i:3"><dt>Аугментація</dt><dd>від 250 EU</dd></div>
+          <div class="ledger__row" data-reveal style="--i:4"><dt>Кістка Bio-Oss</dt><dd>від 100 EU</dd></div>
+        </dl>
+        <div class="implant__actions">
+          <a class="btn btn--primary" href={clinic.phoneHref}>Записатися на консультацію</a>
+          <FutureLink note="Розділ у розробці">Детальніше про імплантацію</FutureLink>
+        </div>
+      </div>
+      <div class="implant__doctors">
+        {doctors.filter((d) => d.id === "mykhailo" || d.id === "ivan").map((d) => (
+          <figure class="portrait">
+            <Photo name={d.id} widths={[400, 800]} width={800} height={1000} sizes="(min-width: 60rem) 20vw, 50vw" alt={`${d.name}, лікар клініки`} />
+            <figcaption><span class="portrait__name">{d.name}</span><span class="portrait__focus">{d.focus}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="services" rec="R-005" class="services">
+    <div class="grid services__grid">
+      <div class="head services__head">
+        <h2>Вісім напрямів і ціни «від»</h2>
+        <p class="lead">Мінімальні ціни з прайсу клініки. Валюта — як у прайсі.</p>
+      </div>
+      <div class="services__body">
+        <ul class="svc">
+          {directions.map((d, i) => (
+            <li class="svc__item" data-reveal style={`--i:${Math.min(i, 7)}`}>
+              {d.anchor ? (
+                <h3 class="svc__head">
+                  <a class="svc__btn" href={d.anchor}>
+                    <span class="svc__name">{d.name}</span>
+                    <span class="svc__from">{d.from}</span>
+                    <span class="svc__icon svc__icon--down" aria-hidden="true"></span>
+                  </a>
+                </h3>
+              ) : (
+                <>
+                  <h3 class="svc__head">
+                    <button class="svc__btn" type="button" aria-expanded="true" aria-controls={`svc-${d.id}`} id={`svc-btn-${d.id}`} data-svc>
+                      <span class="svc__name">{d.name}</span>
+                      <span class="svc__from">{d.from}</span>
+                      <span class="svc__icon" aria-hidden="true"></span>
+                    </button>
+                  </h3>
+                  <div class="svc__panel" id={`svc-${d.id}`} role="region" aria-labelledby={`svc-btn-${d.id}`}>
+                    <div class="svc__inner">
+                      <ul class="svc__rows">
+                        {d.rows.map((r) => <li class="svc__row"><span>{r.name}</span><span>{r.price}</span></li>)}
+                      </ul>
+                      <div class="svc__actions">
+                        <a class="btn btn--outline" href={clinic.phoneHref}>Подзвонити</a>
+                        <FutureLink note="Розділ у розробці">Сторінка послуги</FutureLink>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p class="services__foot"><FutureLink note="Розділ у розробці">Повний прайс</FutureLink></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="first-visit" class="first">
+    <div class="container">
+      <div class="head">
+        <h2>Перший візит: консультація і план</h2>
+        <p class="lead">З чого почати, якщо ви ще не знаєте, яке лікування потрібне.</p>
+      </div>
+      <ol class="steps">
+        <li class="step" data-reveal style="--i:0">
+          <h3>Консультація</h3>
+          <p class="step__price">400 грн</p>
+          <p class="step__text">Перша зустріч з лікарем.</p>
+        </li>
+        <li class="step" data-reveal style="--i:1">
+          <h3>Діагностика і план лікування</h3>
+          <p class="step__price">800 грн</p>
+          <p class="step__text">3D-сканування, мікроскоп, цифрове моделювання.</p>
+        </li>
+        <li class="step" data-reveal style="--i:2">
+          <h3>Лікування за планом</h3>
+          <p class="step__price">за прайсом</p>
+          <p class="step__text">Ціни напрямів — у розділі «Послуги та ціни» вище.</p>
+        </li>
+      </ol>
+      <div class="first__actions">
+        <a class="btn btn--primary" href={clinic.phoneHref}>Записатися на консультацію</a>
+        <a class="btn-text" href={clinic.telegram} rel="noopener">Написати в Telegram</a>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="team" class="team">
+    <div class="grid team__grid">
+      <figure class="team__figure">
+        <Photo name="team" widths={[640, 1340]} width={1340} height={906} sizes="(min-width: 60rem) 62vw, 100vw" alt="Команда клініки в кабінеті з операційним мікроскопом" />
+        <figcaption class="caption">Команда клініки в кабінеті на Івасюка.</figcaption>
+      </figure>
+      <div class="team__legend">
+        <h2>Лікарі клініки та їхні напрями</h2>
+        <ul class="doctors">
+          {doctors.map((d, i) => (
+            <li class="doctor" data-reveal style={`--i:${i}`}>
+              <span class="doctor__no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{d.name}</h3>
+                <p>{d.focus}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="team__foot"><FutureLink note="Розділ у розробці">Уся команда</FutureLink></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contacts" rec="R-009,S-R008,SEO-R002" class="contacts">
+    <div class="container">
+      <h2>Запис і дорога до клініки</h2>
+      <a class="contacts__phone tnum" href={clinic.phoneHref} aria-label={`Подзвонити: ${clinic.phoneDisplay}`}>{clinic.phoneDisplay}</a>
+      <p class="contacts__hint">Запис на консультацію — за телефоном або в месенджері.</p>
+      <div class="contacts__cols">
+        <div class="contacts__col">
+          <h3>Адреса</h3>
+          <p>м. {clinic.city}, {clinic.street}</p>
+          <p>{clinic.parking}</p>
+          <p><a class="btn-text" href={clinic.map} rel="noopener">Відкрити на карті</a></p>
+        </div>
+        <div class="contacts__col">
+          <h3>Графік</h3>
+          <dl class="hours">
+            <dt>Пн–Пт</dt><dd>09:00–18:00</dd>
+            <dt>Сб</dt><dd>10:00–18:00</dd>
+            <dt>Нд</dt><dd>уточнюйте за телефоном</dd>
+          </dl>
+          <p class="licence">{clinic.licence}</p>
+        </div>
+        <div class="contacts__col">
+          <h3>Написати</h3>
+          <div class="channels">
+            <a class="btn btn--outline" href={clinic.telegram} rel="noopener">Telegram</a>
+            <a class="btn btn--outline" href={clinic.viber}>Viber</a>
+            <a class="btn btn--outline" href={`mailto:${clinic.email}`}>E-mail</a>
+            <a class="btn btn--outline" href={clinic.instagram} rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <footer slot="footer" class="site-footer on-field">
+    <div class="container footer__grid">
+      <div>
+        <a class="brand footer__brand" href="#top" aria-label="SHEL DENTAL CENTRE, на початок сторінки"><Logo class="brand__logo" /></a>
+        <p class="footer__small footer__small--first">{clinic.licence}</p>
+        <p class="footer__small">{clinic.order}</p>
+      </div>
+      <nav aria-label="Розділи сторінки">
+        <p class="footer__title">На сторінці</p>
+        <ul class="footer__list">
+          <li><a href="#implantation">Імплантація</a></li>
+          <li><a href="#services">Послуги та ціни</a></li>
+          <li><a href="#first-visit">Перший візит</a></li>
+          <li><a href="#team">Лікарі</a></li>
+          <li><a href="#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="footer__title">Розділи сайту</p>
+        <ul class="footer__list footer__future">
+          <li><FutureLink note="Розділ у розробці">Послуги</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Команда</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Кейси</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Вакансії</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Політика конфіденційності</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Публічний договір</FutureLink></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">Зв’язок</p>
+        <ul class="footer__list">
+          <li><a href={clinic.phoneHref}>{clinic.phoneDisplay}</a></li>
+          <li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li>
+          <li><a href={clinic.instagram} rel="noopener">Instagram</a></li>
+          <li><a href={clinic.facebook} rel="noopener">Facebook</a></li>
+          <li><a href={clinic.youtube} rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container">
+      <p class="footer__legal">© 2026 SHEL DENTAL CENTRE. {clinic.street}, {clinic.city}.</p>
+    </div>
+  </footer>
+
+  <div class="callbar" data-callbar data-rec="R-011" slot="footer">
+    <a class="btn btn--primary" href={clinic.phoneHref}>Подзвонити</a>
+    <a class="btn btn--outline" href={clinic.telegram} rel="noopener">Telegram</a>
+  </div>
+
+  <script>
+    import "../scripts/site.ts";
+  </script>
+</Base>
